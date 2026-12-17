@@ -6,7 +6,7 @@
 %undefine _debugsource_packages
 
 Name:           igt-gpu-tools
-Version:        2.4
+Version:        2.6
 Release:        %autorelease
 Summary:        Test suite and tools for DRM drivers
 
@@ -61,6 +61,8 @@ Source0:        igt-gpu-tools-%{gitdate}.tar.bz2
 %else
 Source0:        https://www.x.org/archive/individual/app/%{name}-%{version}.tar.xz
 %endif
+
+Patch0:         amd_basic-fix-riscv64-pause.patch
 
 %global provobs_version 2.99.917-42.20180618
 Provides:       xorg-x11-drv-intel-devel = %{provobs_version}
@@ -131,10 +133,6 @@ igt-gpu-tools, such as i915-perf.
 %ifarch s390x ppc64 ppc64le
 sed -i -e "/panthor/d" lib/meson.build
 sed -i -e "/panthor/d" tests/meson.build
-%endif
-# Temporarily disable AMDGPU on BE+AArch64 due assembler-related test failures
-%ifarch s390x ppc64 ppc64le aarch64
-sed -i -e "/amdgpu/d" tests/meson.build
 %endif
 
 %build
@@ -240,7 +238,6 @@ find %{buildroot}%{_libexecdir}/igt-gpu-tools -type f -exec chmod 755 {} +
 %{_bindir}/intel_vbt_decode
 %{_bindir}/intel_watermark
 %{_bindir}/intel_pm_rpm
-%{_bindir}/amd_hdmi_compliance
 %{_bindir}/msm_dp_compliance
 %{_bindir}/lsgpu
 %{_bindir}/gputop
