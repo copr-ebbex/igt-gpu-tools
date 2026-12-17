@@ -7,7 +7,7 @@
 
 Name:           igt-gpu-tools
 Version:        2.6
-Release:        %autorelease
+Release:        %autorelease -e 1
 Summary:        Test suite and tools for DRM drivers
 
 # MIT AND ISC:
